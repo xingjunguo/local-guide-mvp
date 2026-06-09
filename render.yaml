@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: local-guide-mvp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DEEPSEEK_MODEL
+        value: deepseek-v4-flash
+      - key: ENABLE_REAL_IMAGES
+        value: true
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: AMAP_WEB_SERVICE_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
